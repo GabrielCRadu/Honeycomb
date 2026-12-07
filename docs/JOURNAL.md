@@ -30,3 +30,22 @@ Short entries, newest last.
   window, or span several sessions.
 - Dead end: the HF BF16 model (about 107 GB) cannot be the oracle on a 15 GB
   machine. Use llama.cpp CPU as the oracle instead.
+
+## 2026-12-07 - Decision: option C (hybrid)
+- The owner picked C. Honeycomb keeps its own C host runtime, .hcb format and
+  DSP skel (few FastRPC calls per token, fused MoE, our own expert cache and
+  Engram reader). Upstream llama.cpp HTP kernels (MIT) are ported where they
+  fit, with attribution. llama.cpp CPU is the oracle.
+
+## 2026-12-07 - Phase 0 prep
+- Baseline model: th0rgal Full40-HMX-Compact. All expert formats are
+  HTP-repackable on v75 upstream. Unsloth UD files are not (they contain
+  IQ1_S, IQ2_XS, IQ2_S or IQ3_XXS experts).
+- ref/gguf_head.py had wrong ids for Q1_0/Q2_0 (they are 41/42; 40 is
+  NVFP4). Fixed. No number in PRIOR_ART depended on them.
+- The official scripts/snapdragon/run.py calls `adb root`. Our scripts never
+  do (hard rule 4).
+- RSS does not include rpcmem. device_run.sh also samples the lowest
+  MemAvailable.
+- No computer is attached to the cloud session, so phone steps wait for the
+  owner (docs/PHASE0.md).
