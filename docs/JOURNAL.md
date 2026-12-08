@@ -63,3 +63,17 @@ Short entries, newest last.
   - the model loads and is coherent, and mmap paging works with the files
     (21 GB) larger than RAM
   - container speed is not a phone number, so it does not go in RESULTS.md
+
+## 2026-12-08 - Phase 1 started (owner asked to run it in parallel with Phase 0)
+- Engram layer index resolved: HF modeling_qwen4_moe.py:1534 applies PLE at
+  decoder layer idx when idx + 1 is in ple_layer_ids = [2]. That is 0-based
+  layer 1, the same as llama.cpp ple.layers = [1]. The brief's "layer 2" is
+  1-based.
+- Design written in docs/ORACLE.md: own dumper (eval-callback only prints
+  partial values), HCD1 format, 3 prompts (one over 2,048 tokens for QSA),
+  tdiff spec, exit checks.
+- Implementation not started: the Sonnet subagent was stopped at end of day
+  before writing any file. Next session: rerun it with the ORACLE.md spec.
+- The cloud model copy and llama.cpp builds live in the container only and
+  may be gone next session. Re-download with bench/get_models.sh big (owner
+  already approved) and rebuild per docs/PHASE0.md.
