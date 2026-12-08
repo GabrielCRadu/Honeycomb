@@ -49,3 +49,17 @@ Short entries, newest last.
   MemAvailable.
 - No computer is attached to the cloud session, so phone steps wait for the
   owner (docs/PHASE0.md).
+
+## 2026-12-08 - Baseline model downloaded (cloud)
+- th0rgal Full40-HMX-Compact, both shards, sha256 OK, 21.07 GB. Owner
+  approved the download. Stored in models/ (gitignored) in the cloud
+  container, for the Phase 1 oracle. The phone still needs its own copy from
+  the PC (bench/get_models.sh big).
+- Sanity run with llama.cpp aa16847d7c49 CPU on the cloud container
+  (4 vCPU, 15 GB RAM, mmap):
+  - prompt: "The capital of France is", greedy, 24 tokens
+  - output: "Paris, and the capital of Germany is Berlin. The capital of Italy
+    is Rome. The capital of Spain is Madrid."
+  - the model loads and is coherent, and mmap paging works with the files
+    (21 GB) larger than RAM
+  - container speed is not a phone number, so it does not go in RESULTS.md
