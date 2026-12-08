@@ -12,7 +12,8 @@ goes to `/data/local/tmp/hcomb` on the phone.
 - llama.cpp `aa16847d7c49` cross-built for Android with `GGML_HEXAGON=ON`
   (skels v73/v75/v79/v81) inside `ghcr.io/snapdragon-toolchain/arm64-android:v0.8`
   (Hexagon SDK 6.7.0.0, NDK r29). Delivered as `honeycomb-phase0-llamacpp.tar.gz`
-  with a `BUILD_INFO` file.
+  with a `BUILD_INFO` file and `ufsbench` next to `llama.cpp/`. The v75 skel
+  was checked: ELF e_flags 0x75.
 - `tools/ufsbench` (C, built for aarch64 Android as `build/android/ufsbench`).
 - Scripts in `bench/`: `pc_recon.sh`, `phone_recon.sh`, `ufs_run.sh`,
   `get_models.sh`, `baseline.sh`, `device_run.sh`.
