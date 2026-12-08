@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Random-read UFS benchmark on the phone (brief: 4 KB, 64 KB, 1 MB at QD 1 and 8).
 # Usage: bench/ufs_run.sh [file_mib] [seconds]
-# Needs build/android/ufsbench (tools/ufsbench/build_android.sh).
+# Uses $UFSBENCH, else build/android/ufsbench (tools/ufsbench/build_android.sh).
 source "$(dirname "$0")/common.sh"
 need_device
 FILE_MIB="${1:-8192}"
 SECS="${2:-10}"
-BIN="$HCOMB_ROOT/build/android/ufsbench"
+BIN="${UFSBENCH:-$HCOMB_ROOT/build/android/ufsbench}"
 [ -x "$BIN" ] || { echo "missing $BIN, run tools/ufsbench/build_android.sh" >&2; exit 1; }
 out="$LOG_DIR/$(ts)_ufsbench.txt"
 ash mkdir -p "$DEV_DIR"

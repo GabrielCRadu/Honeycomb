@@ -28,11 +28,11 @@ goes to `/data/local/tmp/hcomb` on the phone.
 2. UFS random reads (writes an 8 GiB test file and deletes it afterwards.
    Needs 8 GiB free on /data):
    ```
-   bench/ufs_run.sh 8192 10
-   ```
-3. Push the llama.cpp package:
-   ```
    tar xzf honeycomb-phase0-llamacpp.tar.gz
+   UFSBENCH=pkg-adb/ufsbench bench/ufs_run.sh 8192 10
+   ```
+3. Push the llama.cpp package (already extracted in step 2):
+   ```
    bench/baseline.sh push pkg-adb/llama.cpp
    ```
 4. NPU sanity with a small GDN-family model (563 MB):
